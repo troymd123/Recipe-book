@@ -1050,7 +1050,7 @@ async function claudeExtract({title,author,transcript,pasted,category,customName
   const typeHint=category==="Beverage"?"This is a beverage recipe.":"This is a food recipe.";
   const spokenHint=spoken?"This text is a transcript of someone speaking aloud about how to make a recipe, so it may be loose and repetitive. Keep amounts the way they were said (for example “a pinch”, “a handful”, “until it looks right”) and never invent exact quantities. Put vague or uncertain details in the notes. Ignore small talk. ":"";
   const prompt=`You are a recipe extraction specialist. ${typeHint} ${spokenHint}Extract the name, all ingredients with quantities, and the steps. ${nameHint}\n\n${context}\n\n${FMT}\nIf no recipe is found: {"error":"No recipe found"}`;
-  return parseRecipe(await claudeCall({model:"claude-sonnet-4-5",max_tokens:1500,messages:[{role:"user",content:prompt}]}));
+  return parseRecipe(await claudeCall({model:"claude-sonnet-5-5",max_tokens:4000,messages:[{role:"user",content:prompt}]}));
 }
 async function claudeExtractFromImages(list,category,customName){
   const nameHint=customName?`Use this exact recipe name: "${customName}".`:"";
@@ -1058,7 +1058,7 @@ async function claudeExtractFromImages(list,category,customName){
   const note=list.length>1?`There are ${list.length} images showing different parts of the same recipe. Combine them into one complete recipe.`:"There is 1 image.";
   const prompt=`You are a recipe extraction specialist. ${typeHint} ${nameHint}\n${note}\n${FMT}\nIf no recipe is found: {"error":"No recipe found in images"}`;
   const content=[...list.map(p=>({type:"image",source:{type:"base64",media_type:p.mime,data:p.base64}})),{type:"text",text:prompt}];
-  return parseRecipe(await claudeCall({model:"claude-sonnet-4-5",max_tokens:1500,messages:[{role:"user",content}]}));
+  return parseRecipe(await claudeCall({model:"claude-sonnet-5-5",max_tokens:4000,messages:[{role:"user",content}]}));
 }
 
 /* ── Add card ── */
